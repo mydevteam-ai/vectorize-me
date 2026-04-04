@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--title', help='document title (default: file name)')
     parser.add_argument('--mcp-url', help=f'MCP server URL (default: {settings.mcp_url})')
     parser.add_argument('--collection', help='collection name (default: from settings)')
-    parser.add_argument('--format', choices=['text', 'md', 'pdf'], default=None, help='document format (default: derived from file extension, fallback: text)')
+    parser.add_argument('--format', choices=['text', 'md', 'pdf', 'docx'], default=None, help='document format (default: derived from file extension, fallback: text)')
     parser.add_argument('--no-split', action='store_true', help='store the entire document as a single chunk without splitting')
     parser.add_argument('--chunk-size', type=int, default=None, help=f'chunk size in words, used for text format (default: {settings.chunk_size})')
     parser.add_argument('--overlap', type=int, default=None, help=f'overlap in words between chunks, used for text format (default: {settings.chunk_overlap})')
@@ -30,7 +30,7 @@ def main():
         settings.collection = args.collection
 
     title = args.title or file_path.name
-    _EXT_FORMAT = {'.pdf': 'pdf', '.md': 'md', '.markdown': 'md'}
+    _EXT_FORMAT = {'.pdf': 'pdf', '.md': 'md', '.markdown': 'md', '.docx': 'docx'}
     fmt = args.format or _EXT_FORMAT.get(file_path.suffix.lower(), 'text')
     split_by = 'sections' if fmt == 'md' else 'words'
     chunk_size = 0 if args.no_split else (args.chunk_size or settings.chunk_size)
